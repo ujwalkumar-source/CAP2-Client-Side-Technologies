@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Academic Performance Dashboard</title>
+<style>
+body { font-family: Arial; background-color: lightgray; }
+h1 { text-align: center; color: darkblue; }
+.form {
+background-color: white;
+border: 2px solid black;
+margin: 20px;
+padding: 25px;
+}
+input, select { padding: 8px; margin: 5px; }
+button { background-color: darkblue; color: white; padding: 10px; }
+button:hover { background-color: green; }
+#result { background-color: lightblue; padding: 20px; margin: 20px; }
+</style>
+</head>
+<body>
+<h1>Student Academic Performance Dashboard</h1>
+<p>Name: Ujwal Kumar</p>
+<p>Roll No: 2610997675</p>
+<div class="form">
+<form>
+Student Name:
+<input type="text" id="name" required>
+<br><br>
+Student ID:
+<input type="number" id="id" required>
+<br><br>
+Course:
+<select id="course">
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Tech</option>
+</select>
+<br><br>
+Gender:
+<input type="radio" name="gender" value="Male" checked> Male
+<input type="radio" name="gender" value="Female"> Female
+<br><br>
+Subjects:
+<input type="checkbox" value="HTML"> HTML
+<input type="checkbox" value="CSS"> CSS
+<input type="checkbox" value="JavaScript"> JavaScript
+<br><br>
+HTML Marks:
+<input type="number" id="m1" min="0" max="100" required>
+<br><br>
+CSS Marks:
+<input type="number" id="m2" min="0" max="100" required>
+<br><br>
+JavaScript Marks:
+<input type="number" id="m3" min="0" max="100" required>
+<br><br>
+<button type="button" onclick="calculate()">Calculate Performance</button>
+</form>
+</div>
+<div id="result"></div>
+<script>
+function calculate() {
+let name = document.getElementById("name").value;
+let id = document.getElementById("id").value;
+let m1 = Number(document.getElementById("m1").value);
+let m2 = Number(document.getElementById("m2").value);
+let m3 = Number(document.getElementById("m3").value);
+let gender = document.querySelector('input[name="gender"]:checked').value;
+if (name === "" || id === "" ||
+document.getElementById("m1").value === "" ||
+document.getElementById("m2").value === "" ||
+document.getElementById("m3").value === "" ||
+m1 < 0 || m1 > 100 || m2 < 0 || m2 > 100 || m3 < 0 || m3 > 100) {
+alert("Please Enter Valid Details and Marks Between 0 and 100");
+}
+else {
+let total = m1 + m2 + m3;
+let average = total / 3;
+let grade;
+if (average >= 90) {
+grade = "A+";
+}
+else if (average >= 80) {
+grade = "A";
+}
+else if (average >= 70) {
+grade = "B";
+}
+else if (average >= 60) {
+grade = "C";
+}
+else if (average >= 40) {
+grade = "D";
+}
+else {
+grade = "Fail";
+}
+let eligible = m1 >= 40 && m2 >= 40 && m3 >= 40 ? "Eligible" : "Not Eligible";
+let result = confirm("Do you want to calculate performance?");
+if (result) {
+alert("Welcome " + name);
+document.getElementById("result").innerHTML =
+"<h2>Student Performance</h2>" +
+"Name: " + name + "<br>" +
+"Roll No: 2610997675<br>" +
+"Student ID: " + id + "<br>" +
+"Gender: " + gender + "<br>" +
+"HTML Marks: " + m1 + "<br>" +
+"CSS Marks: " + m2 + "<br>" +
+"JavaScript Marks: " + m3 + "<br>" +
+"Total Marks: " + total + "<br>" +
+"Average Marks: " + average + "<br>" +
+"Grade: " + grade + "<br>" +
+"Next Semester: " + eligible;
+}
+}
+}
+</script>
+</body>
+</html>

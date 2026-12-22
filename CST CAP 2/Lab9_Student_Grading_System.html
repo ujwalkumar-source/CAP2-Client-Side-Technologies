@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Grading System</title>
+</head>
+<body>
+<h1>Student Grading System</h1>
+<p>Name: Ujwal Kumar</p>
+<p>Roll No: 2610997675</p>
+Name:
+<input type="text" id="name">
+<br><br>
+Marks:
+<input type="number" id="marks" min="0" max="100">
+<br><br>
+<button onclick="calculateGrade()">Calculate Grade</button>
+<h2 id="result"></h2>
+<script>
+function calculateGrade() {
+let name = document.getElementById("name").value;
+let marks = Number(document.getElementById("marks").value);
+let grade;
+if (marks < 0 || marks > 100 || document.getElementById("marks").value === "") {
+document.getElementById("result").innerHTML = "Please Enter Valid Marks Between 0 and 100";
+}
+else if (marks >= 90) {
+grade = "A+";
+}
+else if (marks >= 80) {
+grade = "A";
+}
+else if (marks >= 70) {
+grade = "B";
+}
+else if (marks >= 60) {
+grade = "C";
+}
+else if (marks >= 40) {
+grade = "D";
+}
+else {
+grade = "Fail";
+}
+if (marks >= 0 && marks <= 100 && document.getElementById("marks").value !== "") {
+document.getElementById("result").innerHTML =
+"Student Name: " + name +
+"<br>Marks: " + marks +
+"<br>Grade: " + grade;
+}
+}
+</script>
+</body>
+</html>

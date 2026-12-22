@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping Store Billing System</title>
+</head>
+<body>
+<h1>Shopping Store Billing System</h1>
+<p>Name: Ujwal Kumar</p>
+<p>Roll No: 2610997675</p>
+<script>
+let name = prompt("Enter Customer Name");
+let amount = Number(prompt("Enter Purchase Amount"));
+let membership = confirm("Are you a Premium Member?");
+let discount = 0;
+let payable = amount;
+let status = true;
+let value = null;
+let undefinedValue;
+let details = { customer: name, amount: amount };
+let items = ["Mobile", "Laptop", "Watch"];
+let check = amount >= 2000;
+let premium = membership && check;
+discount = premium ? amount * 0.20 : check ? amount * 0.10 : 0;
+payable = amount - discount;
+payable += 0;
+let message = "Customer Name: " + name +
+"\\nPurchase Amount: Rs. " + amount +
+"\\nPremium Member: " + membership +
+"\\nDiscount: Rs. " + discount +
+"\\nFinal Amount: Rs. " + payable;
+alert(message);
+console.log(status);
+console.log(value);
+console.log(undefinedValue);
+console.log(details);
+console.log(items);
+console.log(amount + 100);
+console.log(amount >= 2000);
+console.log(membership && check);
+console.log(message);
+document.write("<h2>Billing Summary</h2>");
+document.write("Customer Name: " + name + "<br>");
+document.write("Purchase Amount: Rs. " + amount + "<br>");
+document.write("Discount: Rs. " + discount + "<br>");
+document.write("Final Payable Amount: Rs. " + payable);
+</script>
+</body>
+</html>

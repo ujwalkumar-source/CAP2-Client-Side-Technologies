@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Food Ordering System</title>
+</head>
+<body>
+<h1>Online Food Ordering and Billing System</h1>
+<p>Name: Ujwal Kumar</p>
+<p>Roll No: 2610997675</p>
+<script>
+let foods = [
+{ id: 1, name: "Pizza", price: 250, available: true },
+{ id: 2, name: "Burger", price: 120, available: true },
+{ id: 3, name: "Sandwich", price: 100, available: true },
+{ id: 4, name: "Pasta", price: 180, available: true },
+{ id: 5, name: "Momos", price: 90, available: false }
+];
+let customer = prompt("Enter Customer Name");
+let quantity = Number(prompt("Enter Quantity"));
+let member = confirm("Are you a Registered Member?");
+let foodId = Number(prompt("Enter Food Item ID"));
+let selected = foods.find(function(f) {
+return f.id === foodId;
+});
+let availableFoods = foods.map(function(f) {
+return f.name;
+});
+let lowPrice = foods.filter(function(f) {
+return f.price < 200;
+});
+foods.forEach(function(f) {
+if (f.available) {
+console.log(f.name, f.price);
+}
+});
+let totalValue = foods.reduce(function(sum, f) {
+return sum + f.price;
+}, 0);
+let amount = selected && selected.available ? selected.price * quantity : 0;
+amount += 0;
+let check = amount >= 500 && member;
+let discount = check ? amount * 0.15 : amount >= 500 ? amount * 0.05 : 0;
+let payable = amount - discount;
+console.log("Food Names:", availableFoods);
+console.log("Food Below Rs. 200:", lowPrice);
+console.log("Total Menu Value:", totalValue);
+if (selected && selected.available) {
+alert("Customer: " + customer +
+"\\nFood: " + selected.name +
+"\\nQuantity: " + quantity +
+"\\nTotal Amount: Rs. " + amount +
+"\\nDiscount: Rs. " + discount +
+"\\nFinal Amount: Rs. " + payable);
+document.write("Customer: " + customer + "<br>");
+document.write("Food: " + selected.name + "<br>");
+document.write("Quantity: " + quantity + "<br>");
+document.write("Total Amount: Rs. " + amount + "<br>");
+document.write("Discount: Rs. " + discount + "<br>");
+document.write("Final Payable: Rs. " + payable);
+} else {
+alert("Food Item Not Available");
+document.write("Food Item Not Available");
+}
+</script>
+</body>
+</html>

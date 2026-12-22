@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Record Management</title>
+</head>
+<body>
+<h1>University Student Records</h1>
+<p>Name: Ujwal Kumar</p>
+<p>Roll No: 2610997675</p>
+<script>
+let students = [
+{ id: 1, name: "Aman", marks: 75, attendance: 85 },
+{ id: 2, name: "Rahul", marks: 55, attendance: 80 },
+{ id: 3, name: "Ujwal Kumar", marks: 90, attendance: 95 },
+{ id: 4, name: "Karan", marks: 65, attendance: 75 },
+{ id: 5, name: "Arjun", marks: 45, attendance: 70 }
+];
+let student = students.find(function(s) {
+return s.id === 3;
+});
+let names = students.map(function(s) {
+return s.name;
+});
+let passed = students.filter(function(s) {
+return s.marks >= 60;
+});
+students.forEach(function(s) {
+console.log(s.name, s.marks);
+});
+let total = students.reduce(function(sum, s) {
+return sum + s.marks;
+}, 0);
+let average = students.reduce(function(sum, s) {
+return sum + s.marks;
+}, 0) / students.length;
+console.log("Student with ID 3:", student);
+console.log("Student Names:", names);
+console.log("Students scoring 60 or more:", passed);
+console.log("Total Marks:", total);
+console.log("Average Marks:", average);
+document.write("<h2>Student with ID 3</h2>");
+document.write(student.name + "<br>");
+document.write("Marks: " + student.marks + "<br>");
+document.write("Attendance: " + student.attendance);
+document.write("<h2>All Student Names</h2>");
+document.write(names);
+document.write("<h2>Students Scoring 60 or More</h2>");
+passed.forEach(function(s) {
+document.write(s.name + " - " + s.marks + "<br>");
+});
+document.write("<h2>Total Marks: " + total + "</h2>");
+document.write("<h2>Average Marks: " + average + "</h2>");
+</script>
+</body>
+</html>
